@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1644514503650563&ev=PageView&noscript=1"/></noscript>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn with 3 Point Traders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --bg-alt:#101A2C;
+    --card:#131F35;
+    --line:#22314B;
+    --gold:#D4AF6A;
+    --gold-bright:#F0C878;
+    --green:#2FBF71;
+    --red:#E5484D;
+    --text:#EDEFF3;
+    --muted:#8B93A7;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg); color:var(--text); font-family:'IBM Plex Sans',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  .ta{font-family:'Noto Sans Tamil','IBM Plex Sans',sans-serif;}
+  .en{font-family:'Poppins',sans-serif;}
+  img{max-width:100%; display:block;}
+  a{text-decoration:none; color:inherit;}
+
+  /* ---------- Page ---------- */
+  #page{max-width:480px; margin:0 auto; position:relative;}
+
+  /* Candlestick signature background */
+  .wickField{position:absolute; inset:0; overflow:hidden; pointer-events:none; opacity:.55;}
+  .wickField svg{position:absolute; top:0; left:0; width:100%; height:100%;}
+
+  header.top{
+    display:flex; align-items:center; gap:10px; padding:16px 18px;
+    border-bottom:1px solid var(--line); position:relative; z-index:2;
+    background:linear-gradient(180deg, rgba(11,18,32,.95), rgba(11,18,32,.7));
+  }
+  header.top .logo{width:40px; height:40px; border-radius:10px; object-fit:cover; border:1px solid var(--gold);}
+  header.top .brandtext{line-height:1.2;}
+  header.top .brandtext .en{font-size:15px; font-weight:700; letter-spacing:.2px;}
+  header.top .brandtext .ta{font-size:11px; color:var(--gold-bright);}
+
+  /* HERO */
+  .hero{position:relative; padding:34px 20px 26px; z-index:2; text-align:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; letter-spacing:.6px;
+    color:var(--gold-bright); border:1px solid var(--gold); border-radius:20px; padding:5px 14px;
+    margin-bottom:16px; text-transform:uppercase;
+  }
+  .hero h1{font-family:'Poppins',sans-serif; font-weight:800; font-size:27px; line-height:1.28; color:#fff;}
+  .hero h1 span{color:var(--gold-bright);}
+  .hero .taLine{
+    font-family:'Noto Sans Tamil',sans-serif; font-weight:600; font-size:17px; color:var(--text);
+    margin-top:10px; line-height:1.6;
+  }
+  .hero .subEn{color:var(--muted); font-size:13.5px; margin-top:10px; line-height:1.6;}
+
+  .ctaBtn{
+    display:block; width:100%; text-align:center; padding:15px 18px; border-radius:12px;
+    font-family:'Poppins',sans-serif; font-weight:700; font-size:16px; color:#0B1220;
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+    box-shadow:0 10px 24px -8px rgba(212,175,106,.55);
+    border:none; cursor:pointer; position:relative;
+  }
+  .ctaBtn .ta{display:block; font-family:'Noto Sans Tamil',sans-serif; font-weight:600; font-size:12.5px; margin-top:2px; color:#1a2436;}
+  .ctaBtn:active{transform:scale(.98);}
+  .ctaWrap{margin-top:20px;}
+  .ctaWrap .microcopy{font-size:11px; color:var(--muted); margin-top:8px;}
+
+  /* 3-POINT SYSTEM SECTION */
+  .points{padding:8px 18px 30px; position:relative; z-index:2;}
+  .points h2{font-family:'Poppins',sans-serif; font-size:19px; text-align:center; color:#fff; margin-bottom:2px;}
+  .points h2 .ta{display:block; font-size:13px; color:var(--gold-bright); font-weight:600; margin-top:4px;}
+  .pointCards{margin-top:20px; display:flex; flex-direction:column; gap:12px;}
+  .pointCard{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px;
+    display:flex; gap:14px; align-items:flex-start; position:relative; overflow:hidden;
+  }
+  .pointCard::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px;}
+  .pointCard.entry::before{background:var(--green);}
+  .pointCard.target::before{background:var(--gold);}
+  .pointCard.sl::before{background:var(--red);}
+  .pointMark{
+    width:38px; height:38px; min-width:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:800; font-size:16px; background:var(--bg-alt); border:1px solid var(--line);
+  }
+  .entry .pointMark{color:var(--green); border-color:var(--green);}
+  .target .pointMark{color:var(--gold-bright); border-color:var(--gold);}
+  .sl .pointMark{color:var(--red); border-color:var(--red);}
+  .pointCard .txt .en{font-family:'Poppins',sans-serif; font-weight:700; font-size:14.5px; color:#fff;}
+  .pointCard .txt .ta{font-family:'Noto Sans Tamil',sans-serif; font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.5;}
+
+  /* BENEFITS */
+  .benefits{padding:6px 18px 28px; position:relative; z-index:2;}
+  .benefits h2{font-family:'Poppins',sans-serif; font-size:19px; text-align:center; color:#fff;}
+  .benefits h2 .ta{display:block; font-size:13px; color:var(--gold-bright); font-weight:600; margin-top:4px;}
+  .benList{margin-top:18px; display:flex; flex-direction:column; gap:11px;}
+  .benItem{display:flex; gap:10px; align-items:flex-start; background:var(--bg-alt); border:1px solid var(--line); border-radius:12px; padding:12px 14px;}
+  .benItem .tick{width:20px; height:20px; min-width:20px; border-radius:50%; background:rgba(47,191,113,.15); color:var(--green); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; margin-top:1px;}
+  .benItem .en{font-size:13.5px; font-weight:600; color:#fff;}
+  .benItem .ta{font-family:'Noto Sans Tamil',sans-serif; font-size:12px; color:var(--muted); margin-top:2px;}
+
+  /* FINAL CTA */
+  .finalCta{padding:8px 18px 36px; position:relative; z-index:2; text-align:center;}
+  .finalCta .card{
+    background:radial-gradient(120% 140% at 50% 0%, rgba(212,175,106,.14), rgba(19,31,53,.9));
+    border:1px solid var(--gold); border-radius:18px; padding:26px 20px;
+  }
+  .finalCta h3{font-family:'Poppins',sans-serif; font-size:19px; color:#fff;}
+  .finalCta h3 .ta{display:block; font-family:'Noto Sans Tamil',sans-serif; font-size:14px; color:var(--gold-bright); margin-top:6px; font-weight:600;}
+  .finalCta p.small{font-size:12px; color:var(--muted); margin-top:10px;}
+
+  /* FOOTER */
+  footer{padding:22px 20px 30px; text-align:center; position:relative; z-index:2; border-top:1px solid var(--line);}
+  .agencyBlock{font-size:12px; color:var(--muted); line-height:1.7;}
+  .agencyBlock b{color:var(--text);}
+  .agencyBlock a{color:var(--gold-bright);}
+  .disclaimer{font-size:10.5px; color:#5C6479; margin-top:14px; line-height:1.6; padding:0 6px;}
+  .disclaimer .ta{display:block; margin-top:5px;}
+
+  @media (min-width:601px){
+    #page{box-shadow:0 0 60px rgba(0,0,0,.5);}
+  }
+
+  /* ===== fixes ===== */
+  html,body{min-height:100vh; min-height:100dvh;}
+  header.top{padding-top:max(16px, env(safe-area-inset-top,0px));}
+  footer{padding-bottom:max(30px, env(safe-area-inset-bottom,0px));}
+  .hero h1{font-size:clamp(23px,7vw,30px);}
+  .hero .taLine{font-size:clamp(15px,4.4vw,18px);}
+  .ctaBtn{min-height:56px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; animation:ctaPulse 1.8s ease-in-out infinite;}
+  @keyframes ctaPulse{0%,100%{box-shadow:0 10px 24px -8px rgba(212,175,106,.55),0 0 0 0 rgba(240,200,120,.4);}50%{box-shadow:0 10px 24px -8px rgba(212,175,106,.55),0 0 0 8px rgba(240,200,120,0);}}
+  .steps{margin-top:12px; padding:10px 12px; border:1px dashed rgba(240,200,120,.45); background:rgba(212,175,106,.07); border-radius:10px; font-size:12px; line-height:1.6; color:var(--text); text-align:left;}
+  .steps .ta{display:block; color:var(--gold-bright);}
+  .fbNote{display:none; margin-top:10px; font-size:12px; line-height:1.6; color:var(--gold-bright); background:rgba(212,175,106,.1); border:1px solid rgba(212,175,106,.35); border-radius:10px; padding:9px 11px; text-align:left;}
+  .fbNote.show{display:block;}
+  .fbNote a{text-decoration:underline; font-weight:600;}
+
+  /* ===== Highlighted blinking Telegram button ===== */
+  .ctaBtn{display:flex!important; align-items:center; justify-content:center; gap:12px; text-align:left; overflow:visible!important; isolation:isolate;
+    color:#fff!important; background:linear-gradient(135deg,#1fa2e6 0%,#2481cc 45%,#0f6fb8 100%)!important;
+    border:2px solid #bfe9ff!important; padding:14px 16px!important; min-height:66px;
+    animation:btnBlink 1.1s ease-in-out infinite, btnRing 1.8s ease-out infinite!important;}
+  .ctaBtn::before{content:""; position:absolute; inset:-5px; border-radius:17px; z-index:-1; padding:3px;
+    background:linear-gradient(90deg,#F0C878,#ff4d6d,#2FBF71,#22d3ee,#F0C878,#F0C878);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+    background-size:300% 100%; animation:borderFlow 2.4s linear infinite;}
+  .ctaBtn .shine{position:absolute; inset:0; border-radius:12px; overflow:hidden; pointer-events:none;}
+  .ctaBtn .shine::after{content:""; position:absolute; top:0; bottom:0; width:46%; left:-60%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent); transform:skewX(-20deg); animation:shineSweep 2.2s ease-in-out infinite;}
+  .ctaBtn .tgIcon{width:42px; height:42px; min-width:42px; border-radius:50%; background:#fff; color:#229ED9; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 0 4px rgba(255,255,255,.25); animation:planeFloat 1.4s ease-in-out infinite;}
+  .ctaBtn .tgIcon svg{width:24px; height:24px; margin-left:-2px;}
+  .ctaBtn .lbl{display:block; flex:1; line-height:1.25;}
+  .ctaBtn .lbl .en{display:block; font-size:16px; font-weight:800; letter-spacing:.2px; color:#fff;}
+  .ctaBtn .lbl .ta{display:block!important; font-size:12.5px!important; margin-top:3px!important; color:#e4f6ff!important;}
+  .ctaBtn .arr{font-size:22px; font-weight:800; color:#ffe27a; animation:arrNudge .9s ease-in-out infinite;}
+  .ctaBtn .tag{position:absolute; top:-10px; right:12px; font-style:normal; font-size:10.5px; font-weight:800; letter-spacing:.8px; padding:3px 9px; border-radius:20px;
+    background:#E5484D; color:#fff; border:1.5px solid #fff; animation:tagBlink .7s steps(2,jump-none) infinite;}
+  .ctaBtn.locked{filter:grayscale(.85) brightness(.75); animation:none!important; box-shadow:none!important;}
+  .ctaBtn.locked::before,.ctaBtn.locked .shine::after,.ctaBtn.locked .tag,.ctaBtn.locked .arr,.ctaBtn.locked .tgIcon{animation:none!important;}
+  .ctaBtn.locked::before{opacity:0;}
+  .ctaBtn.busy{pointer-events:none; opacity:.8;}
+  @keyframes btnBlink{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(1.3) saturate(1.2);transform:scale(1.03)}}
+  @keyframes btnRing{0%{box-shadow:0 0 0 0 rgba(34,158,217,.75),0 12px 28px -8px rgba(34,158,217,.7)}100%{box-shadow:0 0 0 16px rgba(34,158,217,0),0 12px 28px -8px rgba(34,158,217,.7)}}
+  @keyframes borderFlow{to{background-position:300% 0}}
+  @keyframes shineSweep{0%{left:-60%}60%,100%{left:130%}}
+  @keyframes planeFloat{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(3px,-4px) rotate(-8deg)}}
+  @keyframes arrNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+  @keyframes tagBlink{0%{opacity:1}50%{opacity:.25}}
+
+  /* ===== Name + Age gate ===== */
+  .gate{margin-top:20px; background:var(--card); border:1px solid var(--gold); border-radius:16px; padding:16px; text-align:left; position:relative; z-index:2; scroll-margin-top:16px;}
+  .gate h2{font-family:'Poppins',sans-serif; font-size:15px; color:var(--gold-bright); margin-bottom:4px;}
+  .gate h2 .ta{display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin-top:2px;}
+  .gate label{display:block; font-size:12.5px; color:var(--muted); margin:10px 0 5px;}
+  .gate input{width:100%; background:#0b1220; border:1.5px solid #2c3d5c; color:#fff; border-radius:12px; padding:13px 14px; font-size:16px; font-family:inherit; outline:none; transition:border .2s;}
+  .gate input:focus{border-color:var(--gold-bright);}
+  .gate input.ok{border-color:var(--green);}
+  .gate input.bad{border-color:var(--red);}
+  .gate .hint{display:none; margin-top:10px; font-size:12.5px; color:#ff9aa0; text-align:center; line-height:1.6;}
+  .gate .hint.show{display:block;}
+  .gate .ctaWrap{margin-top:16px;}
+
+  /* ===== Confirmation sheet (replaces the form) ===== */
+  .sheet{display:none; position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.72); align-items:flex-end; justify-content:center; padding:0;}
+  .sheet.show{display:flex;}
+  .panel{width:100%; max-width:480px; background:var(--card); border:1px solid var(--gold); border-bottom:none; border-radius:22px 22px 0 0; padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px)); position:relative; animation:slideUp .28s ease-out;}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .panel .x{position:absolute; top:10px; right:14px; width:34px; height:34px; border-radius:50%; background:var(--bg-alt); color:var(--muted); border:1px solid var(--line); font-size:18px; line-height:1; cursor:pointer;}
+  .panel h3{font-family:'Poppins',sans-serif; font-size:18px; color:#fff; padding-right:36px;}
+  .panel h3 .ta{display:block; font-family:'Noto Sans Tamil',sans-serif; font-size:14px; color:var(--gold-bright); font-weight:600; margin-top:3px;}
+  .tgMock{margin:14px 0 10px; background:#17212b; border:1px solid #2b3a4a; border-radius:16px; padding:16px 14px 14px; text-align:center;}
+  .tgMock img{width:62px; height:62px; border-radius:50%; object-fit:cover; margin:0 auto; border:2px solid var(--gold);}
+  .tgMock .n{font-family:'Poppins',sans-serif; font-weight:700; font-size:15px; margin-top:8px; color:#fff;}
+  .tgMock .m{font-size:11.5px; color:#8a9aab; margin-top:1px;}
+  .tgMock .rq{margin-top:12px; padding:12px; border-radius:10px; background:#2ea6ff; color:#fff; font-family:'Poppins',sans-serif; font-weight:800; font-size:14.5px; letter-spacing:.6px; animation:rqBlink 1s ease-in-out infinite; box-shadow:0 0 0 0 rgba(46,166,255,.7);}
+  .tgMock .up{display:block; margin-top:6px; font-size:12px; color:var(--gold-bright); font-weight:700; animation:arrBob .8s ease-in-out infinite;}
+  @keyframes rqBlink{0%,100%{filter:brightness(1); box-shadow:0 0 0 0 rgba(46,166,255,.7)}50%{filter:brightness(1.25); box-shadow:0 0 0 9px rgba(46,166,255,0)}}
+  @keyframes arrBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .panel .why{font-size:12.5px; line-height:1.65; color:var(--text); background:rgba(212,175,106,.08); border:1px dashed rgba(240,200,120,.45); border-radius:10px; padding:9px 11px; margin-bottom:14px;}
+  .panel .why .ta{display:block; color:var(--gold-bright); margin-top:2px;}
+  .panel .ctaBtn.wait{filter:grayscale(.85) brightness(.75); animation:none!important; box-shadow:none!important; pointer-events:none;}
+  .panel .ctaBtn.wait::before,.panel .ctaBtn.wait .shine::after,.panel .ctaBtn.wait .tag,.panel .ctaBtn.wait .arr,.panel .ctaBtn.wait .tgIcon{animation:none!important;}
+  .panel .ctaBtn.wait::before{opacity:0;}
+  .backBar{display:none; position:fixed; left:12px; right:12px; bottom:14px; z-index:70; max-width:456px; margin:0 auto; background:var(--gold-bright); color:#1a1200; border-radius:14px; padding:12px 14px; font-size:13px; line-height:1.5; font-weight:700; box-shadow:0 8px 28px rgba(0,0,0,.55);}
+  .backBar .ta{display:block; font-weight:600;}
+  .backBar a{display:block; margin-top:8px; background:#0B1220; color:#fff; text-align:center; padding:10px; border-radius:10px; font-weight:800;}
+  @media (min-width:768px){#page{max-width:520px;}}
+  @media (max-width:340px){.hero{padding:26px 14px 22px;} .points,.benefits,.finalCta{padding-left:12px; padding-right:12px;}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important;}}
+
+  /* ===== Confirm sheet buttons ===== */
+  .cfBtn{display:block; width:100%; text-align:center; border:none; cursor:pointer; border-radius:12px; padding:13px 14px; font-family:'Poppins',sans-serif; font-weight:800; font-size:15px; line-height:1.3; touch-action:manipulation; -webkit-tap-highlight-color:transparent;}
+  .cfBtn .ta{display:block; font-family:'Noto Sans Tamil',sans-serif; font-weight:600; font-size:12px; margin-top:2px;}
+  .cfBtn.yes{background:var(--green); color:#04210f; margin-top:6px;}
+  .cfBtn.again{background:var(--bg-alt); color:#fff; border:1px solid var(--line); margin-top:10px;}
+  .cfBtn.wait{filter:grayscale(.85) brightness(.7); pointer-events:none;}
+  .cfDone{display:none; text-align:center; padding:10px 0 6px; font-size:14px; line-height:1.7; color:#fff;}
+  .cfDone .ta{display:block; color:var(--gold-bright); font-family:'Noto Sans Tamil',sans-serif;}
+</style>
+</head>
+<body>
+
+<div id="page">
+
+  <div class="wickField">
+    <svg viewBox="0 0 480 900" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#2FBF71" stroke-width="2" opacity="0.35">
+        <line x1="40" y1="60" x2="40" y2="130"/><rect x="33" y="80" width="14" height="35" fill="#2FBF71"/>
+        <line x1="90" y1="40" x2="90" y2="150"/><rect x="83" y="70" width="14" height="55" fill="#2FBF71"/>
+      </g>
+      <g stroke="#E5484D" stroke-width="2" opacity="0.30">
+        <line x1="140" y1="90" x2="140" y2="170"/><rect x="133" y="100" width="14" height="45" fill="#E5484D"/>
+      </g>
+      <g stroke="#D4AF6A" stroke-width="2" opacity="0.35">
+        <line x1="410" y1="700" x2="410" y2="800"/><rect x="403" y="730" width="14" height="40" fill="#D4AF6A"/>
+        <line x1="440" y1="680" x2="440" y2="790"/><rect x="433" y="700" width="14" height="55" fill="#D4AF6A"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="top">
+    <img class="logo" src="logo.png" alt="3 Point Traders logo">
+    <div class="brandtext">
+      <div class="en">3 Point Traders</div>
+      <div class="ta">தமிழில் டிரேடிங் கற்றல்</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Free Telegram Class · இலவச டெலிகிராம் வகுப்பு</div>
+    <h1>Learn with <span>3 Point Traders</span></h1>
+    <div class="taLine">சரியான Entry, Target &amp; Stop-Loss வைத்து சந்தையை புரிந்துகொள்ளுங்கள் — 3 பாயிண்ட் முறையில்.</div>
+    <div class="subEn">Simple 3-Point method to read any chart — Entry, Target &amp; Stop-Loss. Join our Telegram channel and start learning today.</div>
+
+    <div class="ctaWrap">
+      <a href="#" rel="noopener" class="jnBtn ctaBtn" data-id="hero"><i class="tag">FREE</i><span class="shine"></span><span class="tgIcon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1L24 4.1c.4-1.6-.6-2.3-1.7-1.9L1.5 10.3c-1.6.6-1.6 1.5-.3 1.9l5.3 1.6 12.3-7.8c.6-.4 1.1-.2.7.2z"/></svg></span><span class="lbl"><b class="en">Join Now — Telegram</b><span class="ta">இப்போதே டெலிகிராமில் சேரவும்</span></span><span class="arr">➜</span></a>
+    </div>
+    <div class="ctaWrap" style="margin-top:10px;">
+      <div class="microcopy">100% Free to join · இணைவது இலவசம்</div>
+      <div class="steps">1️⃣ Tap the button → Telegram opens &nbsp; 2️⃣ Tap <b>"Join / Request to Join"</b>
+        <span class="ta">1️⃣ பட்டனை அழுத்தவும் → Telegram திறக்கும் &nbsp; 2️⃣ <b>"Join / Request to Join"</b> அழுத்தவும்</span></div>
+      <div class="fbNote" data-note>Telegram did not open? <a href="#" class="tgFallback" rel="noopener">Tap here</a>, or use the (⋮) menu → "Open in Browser / Chrome".
+        <span class="ta">Telegram திறக்கவில்லையா? <a href="#" class="tgFallback" rel="noopener">இங்கே அழுத்தவும்</a> அல்லது (⋮) மெனு → "Open in Browser / Chrome" தேர்வு செய்யவும்.</span></div>
+    </div>
+  </section>
+
+  <section class="points">
+    <h2>The 3-Point Method<span class="ta">3 பாயிண்ட் முறை என்றால் என்ன?</span></h2>
+    <div class="pointCards">
+      <div class="pointCard entry">
+        <div class="pointMark">E</div>
+        <div class="txt">
+          <div class="en">Point 1 — Entry</div>
+          <div class="ta">சரியான நேரத்தில் market-ஐ எப்படி entry பண்றது என்று கற்றுக்கொள்வீர்கள்.</div>
+        </div>
+      </div>
+      <div class="pointCard target">
+        <div class="pointMark">T</div>
+        <div class="txt">
+          <div class="en">Point 2 — Target</div>
+          <div class="ta">Profit book பண்ண சரியான Target level-ஐ எப்படி வைப்பது என்பதை பார்ப்போம்.</div>
+        </div>
+      </div>
+      <div class="pointCard sl">
+        <div class="pointMark">SL</div>
+        <div class="txt">
+          <div class="en">Point 3 — Stop-Loss</div>
+          <div class="ta">Capital-ஐ பாதுகாக்க Stop-Loss எப்படி set பண்றது என்பதை practical-ஆ கற்போம்.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctaWrap">
+      <a href="#" rel="noopener" class="jnBtn ctaBtn" data-id="mid"><i class="tag">FREE</i><span class="shine"></span><span class="tgIcon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1L24 4.1c.4-1.6-.6-2.3-1.7-1.9L1.5 10.3c-1.6.6-1.6 1.5-.3 1.9l5.3 1.6 12.3-7.8c.6-.4 1.1-.2.7.2z"/></svg></span><span class="lbl"><b class="en">Join Now — Telegram</b><span class="ta">இப்போதே டெலிகிராமில் சேரவும்</span></span><span class="arr">➜</span></a>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <h2>Why Join Us<span class="ta">ஏன் எங்களுடன் சேர வேண்டும்?</span></h2>
+    <div class="benList">
+      <div class="benItem">
+        <div class="tick">✓</div>
+        <div>
+          <div class="en">Daily chart breakdowns in simple Tamil + English</div>
+          <div class="ta">தினமும் எளிய தமிழ் + ஆங்கிலத்தில் chart விளக்கம்</div>
+        </div>
+      </div>
+      <div class="benItem">
+        <div class="tick">✓</div>
+        <div>
+          <div class="en">Learn the same 3-Point method used by our community</div>
+          <div class="ta">எங்கள் community பயன்படுத்தும் 3 பாயிண்ட் முறையை கற்றுக்கொள்ளுங்கள்</div>
+        </div>
+      </div>
+      <div class="benItem">
+        <div class="tick">✓</div>
+        <div>
+          <div class="en">Beginner friendly — no prior experience needed</div>
+          <div class="ta">Beginners-க்கும் ஏற்றது — முந்தைய அனுபவம் தேவையில்லை</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finalCta">
+    <div class="card">
+      <h3>Start Learning Today<span class="ta">இன்றே கற்க தொடங்குங்கள்</span></h3>
+      <div class="ctaWrap" style="margin-top:16px;">
+        <a href="#" rel="noopener" class="jnBtn ctaBtn" data-id="final"><i class="tag">FREE</i><span class="shine"></span><span class="tgIcon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1L24 4.1c.4-1.6-.6-2.3-1.7-1.9L1.5 10.3c-1.6.6-1.6 1.5-.3 1.9l5.3 1.6 12.3-7.8c.6-.4 1.1-.2.7.2z"/></svg></span><span class="lbl"><b class="en">Join Now — Telegram</b><span class="ta">இப்போதே டெலிகிராமில் சேரவும்</span></span><span class="arr">➜</span></a>
+      </div>
+      <div class="fbNote" data-note>Telegram did not open? <a href="#" class="tgFallback" rel="noopener">Tap here</a> · <span class="ta">Telegram திறக்கவில்லையா? <a href="#" class="tgFallback" rel="noopener">இங்கே அழுத்தவும்</a></span></div>
+      <p class="small">Limited seats in the free batch · இலவச batch-ல் இடங்கள் குறைவு</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="agencyBlock">
+      <b>Advertised by: SRS Marketing Agency</b><br>
+      Telegram: <a href="https://t.me/srsagency" target="_blank" rel="noopener">t.me/srsagency</a>
+    </div>
+    <div class="disclaimer">
+      This Platform is only for educational purpose, not recommended any investment, trading or financial advice.
+      <span class="ta">இந்த தளம் கல்வி நோக்கத்திற்காக மட்டுமே, முதலீடு, டிரேடிங் அல்லது நிதி ஆலோசனையாக கருதப்படக்கூடாது.</span>
+    </div>
+  </footer>
+
+</div>
+
+<div class="sheet" id="cf" role="dialog" aria-modal="true">
+  <div class="panel">
+    <button class="x" id="cfX" type="button" aria-label="Close">&times;</button>
+    <div id="cfBody">
+      <h3>Did you tap "REQUEST TO JOIN"?<span class="ta">Telegram-ல் "REQUEST TO JOIN" அழுத்தினீர்களா?</span></h3>
+      <div class="tgMock">
+        <div class="rq">REQUEST TO JOIN</div>
+        <span class="up">&#9757; Tap this blue button inside Telegram<br>Telegram-ல் இந்த நீல பட்டனை அழுத்தவும்</span>
+      </div>
+      <button type="button" class="cfBtn yes wait" id="cfYes">&#9989; Yes, I sent the request<span class="ta">ஆம், அழுத்திவிட்டேன்</span></button>
+      <a href="#" rel="noopener" class="cfBtn again jnBtn2">&#128178; No &mdash; open Telegram again<span class="ta">இல்லை, மீண்டும் திறக்கவும்</span></a>
+    </div>
+    <div class="cfDone" id="cfDone">&#127881; Great! Now wait for admin approval in Telegram.<span class="ta">அருமை! Telegram-ல் admin approve செய்யும் வரை காத்திருக்கவும்.</span></div>
+  </div>
+</div>
+
+<div class="backBar" id="back">Did you tap <b>"REQUEST TO JOIN"</b> in Telegram?
+  <span class="ta">Telegram-ல் <b>"REQUEST TO JOIN"</b> அழுத்தினீர்களா? இல்லையெனில் மீண்டும் திறக்கவும்.</span>
+  <a href="#" class="tgFallback" rel="noopener">📲 Open Telegram again · மீண்டும் திறக்கவும்</a></div>
+
+<script>
+(() => {
+  'use strict';
+  const CONFIG = Object.freeze({
+    pixelId: '1644514503650563',
+    telegramUrl: ['https://t.me/+','aMLefxVrM1','5jZDIx'].join(''),
+    telegramInvite: ['aMLefxVrM1','5jZDIx'].join(''),
+    pageViewDelayMs: 1000,
+    passiveReaderDelayMs: 3000,
+    minimumClickTimeMs: 2500,      // tap before this = no Lead eligibility (accidental / bot-speed taps)
+    minAwayMs: 6000,               // must stay out of the page (inside Telegram) at least this long
+    maxAwayMs: 30*60*1000,         // returning after >30 min = unrelated visit, ignored
+    confirmEnableMs: 2000,         // "Yes" button stays locked for 2s (stops reflex taps)
+    leadMode: 'confirm',           // 'confirm' = Lead only after Yes tap | 'return' = Lead on return from Telegram (no question)
+    sessionKey: 'tpt_qualified_page_view',
+    leadKey: 'tpt_lead_v2',
+    leadWindowMs: 12*60*60*1000
+  });
+  const pageOpenedAt = Date.now();
+  let pageViewTracked = false, leadTracked = false, humanInteraction = false;
+
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.pixelId);
+
+  const ua = navigator.userAgent;
+  const isFbIab = () => /FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
+  const isAndroid = () => /Android/i.test(ua);
+  const isIOS = () => /iPhone|iPad|iPod/i.test(ua);
+  const automation = () => navigator.webdriver === true || /HeadlessChrome|PhantomJS|Puppeteer|Selenium/i.test(ua);
+
+  const sessionHas = () => { try { return sessionStorage.getItem(CONFIG.sessionKey) === 'true'; } catch (e) { return false; } };
+  const sessionSave = () => { try { sessionStorage.setItem(CONFIG.sessionKey, 'true'); } catch (e) {} };
+
+  // PageView only for visitors who stay and look like real people (stops bot/accidental views inflating the funnel)
+  function tryPageView() {
+    const t = Date.now() - pageOpenedAt;
+    const ok = !pageViewTracked && !sessionHas() && !automation() &&
+      ((humanInteraction && t >= CONFIG.pageViewDelayMs) || t >= CONFIG.passiveReaderDelayMs) &&
+      document.visibilityState === 'visible' && typeof window.fbq === 'function';
+    if (!ok) return;
+    fbq('track', 'PageView', { qualified_view: true, time_on_page: Math.round(t / 1000) });
+    pageViewTracked = true; sessionSave();
+  }
+  function onHuman(e) { if (!e.isTrusted || humanInteraction) return; humanInteraction = true; tryPageView(); }
+  ['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(n => window.addEventListener(n, onHuman, { passive: true, once: true }));
+  setTimeout(tryPageView, CONFIG.pageViewDelayMs);
+  setTimeout(tryPageView, CONFIG.passiveReaderDelayMs);
+
+  const androidIntent = () => `intent://join?invite=${CONFIG.telegramInvite}#Intent;scheme=tg;S.browser_fallback_url=${encodeURIComponent(CONFIG.telegramUrl)};end`;
+
+  /* ===== Telegram buttons + "real request" Lead logic =====
+     - Buttons are real <a href> links: Telegram opens instantly, no form, no popup, no preventDefault, no delay.
+     - TAP DOES NOT FIRE Lead any more. A tap only starts an "attempt".
+     - Lead fires only after ALL of these are true:
+         1) real finger tap (isTrusted, not automation) after >= minimumClickTimeMs on the page
+         2) the page really went to the background (visitor is inside Telegram)
+         3) visitor stayed away >= minAwayMs (enough time to actually press REQUEST TO JOIN)
+         4) visitor comes back and taps "Yes, I sent the request" (leadMode 'confirm'; Yes unlocks after 2s)
+     - once per device per 12h; fake / accidental / repeat taps never become a Lead. */
+  const $ = id => document.getElementById(id);
+  const back = $('back'), sheet = $('cf'), cfYes = $('cfYes'), cfBody = $('cfBody'), cfDone = $('cfDone');
+  const tgUrl = CONFIG.telegramUrl;
+  const btnHref = () => (isFbIab() && isAndroid()) ? androidIntent() : tgUrl;
+  let attempt = null, pending = null, handedOff = false, hiddenAt = 0, watch = null, enableTimer = null;
+
+  function setLinks() {
+    document.querySelectorAll('.jnBtn, .jnBtn2').forEach(a => a.setAttribute('href', btnHref()));
+    document.querySelectorAll('.tgFallback').forEach(a => a.setAttribute('href', tgUrl));
+  }
+
+  const leadDone = () => { try { const t = +localStorage.getItem(CONFIG.leadKey); return !!t && Date.now() - t < CONFIG.leadWindowMs; } catch (e) { return leadTracked; } };
+  const leadMark = () => { leadTracked = true; try { localStorage.setItem(CONFIG.leadKey, String(Date.now())); } catch (e) {} };
+  const track = (name, data) => { try { if (typeof window.fbq === 'function') fbq('trackCustom', name, data || {}); } catch (x) {} };
+  const closeSheet = () => { sheet.classList.remove('show'); clearTimeout(enableTimer); };
+
+  function fireLead(a, awayMs, confirmed) {
+    if (leadDone() || typeof window.fbq !== 'function') return false;
+    const id = 'ld_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
+    try {
+      fbq('track', 'Lead', { value: 0, currency: 'INR', destination: 'Telegram', confirmed: confirmed ? 1 : 0, away_s: Math.round(awayMs / 1000), time_on_page: a.onPage }, { eventID: id });
+    } catch (x) { return false; }
+    leadMark();
+    return true;
+  }
+
+  /* 1) tap -> start attempt (NO Lead here) */
+  function startAttempt(e) {
+    if (!e.isTrusted || automation()) { e.preventDefault(); return; }
+    const t = Date.now() - pageOpenedAt;
+    attempt = {
+      at: Date.now(), onPage: Math.round(t / 1000),
+      eligible: document.visibilityState === 'visible' && t >= CONFIG.minimumClickTimeMs && !leadDone() && typeof window.fbq === 'function'
+    };
+    pending = null; handedOff = false; hiddenAt = 0;
+    back.style.display = 'none'; closeSheet();
+    track('TgTap', { eligible: attempt.eligible ? 1 : 0, time_on_page: attempt.onPage, in_app: isFbIab() ? 1 : 0, os: isAndroid() ? 'android' : (isIOS() ? 'ios' : 'other') });
+    /* navigation stays 100% native; this only shows the help note if Telegram did not open */
+    clearTimeout(watch);
+    watch = setTimeout(() => {
+      const stuck = !handedOff && document.visibilityState === 'visible';
+      track('TgHandoff', { result: stuck ? 'stuck' : 'ok', in_app: isFbIab() ? 1 : 0, os: isAndroid() ? 'android' : (isIOS() ? 'ios' : 'other') });
+      if (stuck) document.querySelectorAll('[data-note]').forEach(n => n.classList.add('show'));
+    }, 2200);
+  }
+
+  /* 2) leaving the page = inside Telegram (remember when) */
+  const markHidden = () => { handedOff = true; if (attempt && !hiddenAt) hiddenAt = Date.now(); };
+  document.addEventListener('visibilitychange', () => { document.visibilityState === 'hidden' ? markHidden() : onReturn(); });
+  window.addEventListener('pagehide', markHidden);
+  window.addEventListener('blur', () => { handedOff = true; });
+  window.addEventListener('pageshow', ev => { if (ev.persisted) onReturn(); });
+
+  /* 3) back on the page: was the visitor away long enough for a real request? */
+  function onReturn() {
+    if (!attempt || !hiddenAt || document.visibilityState !== 'visible') return;
+    const away = Date.now() - hiddenAt; hiddenAt = 0;
+    if (away > CONFIG.maxAwayMs) { attempt = null; return; }
+    const a = attempt;
+    track('TgAway', { away_s: Math.round(away / 1000), eligible: a.eligible ? 1 : 0 });
+    /* too fast / not eligible: no Lead, just the "open Telegram again" reminder */
+    if (!a.eligible || away < CONFIG.minAwayMs) { back.style.display = 'block'; return; }
+    if (CONFIG.leadMode === 'return') { fireLead(a, away, false); attempt = null; back.style.display = 'block'; return; }
+    openSheet(a, away);
+  }
+
+  /* 4) confirmation sheet (one tap, NOT a form) */
+  function openSheet(a, away) {
+    pending = { a: a, away: away };
+    cfBody.style.display = 'block'; cfDone.style.display = 'none';
+    cfYes.classList.add('wait');
+    sheet.classList.add('show');
+    clearTimeout(enableTimer);
+    enableTimer = setTimeout(() => cfYes.classList.remove('wait'), CONFIG.confirmEnableMs);
+  }
+  cfYes.addEventListener('click', e => {
+    if (!e.isTrusted || automation() || !pending || cfYes.classList.contains('wait')) return;
+    fireLead(pending.a, pending.away, true);
+    track('TgConfirm', { result: 'yes' });
+    attempt = null; pending = null;
+    cfBody.style.display = 'none'; cfDone.style.display = 'block';
+    setTimeout(closeSheet, 2600);
+  });
+  $('cfX').addEventListener('click', () => { track('TgConfirm', { result: 'dismiss' }); pending = null; attempt = null; closeSheet(); });
+
+  function init() {
+    setLinks();
+    document.querySelectorAll('.jnBtn, .jnBtn2, .tgFallback').forEach(b => b.addEventListener('click', startAttempt));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
+})();
+</script>
+
+</body>
+</html>
